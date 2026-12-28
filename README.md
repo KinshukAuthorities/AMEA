@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.jpg" alt="AMEA: Animation Engineer Anything" width="100%">
+
 
 <br>
 
@@ -21,17 +21,11 @@
 
 <div align="center">
 
-<a href="docs/media/demo.mp4">
-  <img src="docs/media/demo.webp" alt="A white-haired ninja sprints across twilight rooftops, catches a rope, charges an energy orb and blasts a crater into the city" width="90%">
-</a>
-
-<sub><b>Shinobi Apex: Crater Fall.</b> City, character, choreography, cameras and effects are assembled by Python inside Blender. <a href="docs/media/demo.mp4">Open the MP4</a> (10 s, silent).</sub>
 
 </div>
 
 <br>
 
-<img src="docs/media/storyboard.jpg" alt="Eight-frame storyboard: rooftop sprint, parkour run, gap crossing, rope catch, energy charge, downward strike, shockwave, crater" width="100%">
 
 ## Why AMEA
 
