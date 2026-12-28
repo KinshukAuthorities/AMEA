@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AMEA Motion Studio — SakugaScript (.skg)</title>
+<style>
+  :root {
+    --bg: #0c0e14; --panel: #131722; --panel2: #1a2030; --border: #252d42;
+    --text: #e6ecf8; --muted: #8b98b8; --accent: #38bdf8; --red: #ff4757;
+    --gold: #f59e0b; --green: #22c55e; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Inter, Segoe UI, system-ui, sans-serif; overflow: hidden; }
+  .app { display: grid; grid-template-rows: 48px 1fr 188px; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 800; letter-spacing: 0.04em; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+  .logo span { color: var(--accent); }
+  .spacer { flex: 1; }
+  button, select {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-weight: 600;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+  button.export { background: linear-gradient(135deg, #b91c1c, #e11d48); border-color: #fb7185; }
+  .badge {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700;
+    background: #1f2937; color: var(--muted); border: 1px solid var(--border);
+  }
+  .badge.ok { color: #86efac; border-color: #166534; background: #052e16; }
+  .badge.warn { color: #fde68a; border-color: #854d0e; background: #422006; }
+  .badge.err { color: #fecaca; border-color: #991b1b; background: #450a0a; }
+
+  main { display: grid; grid-template-columns: 1fr 410px; min-height: 0; }
+  .viewport-wrap { position: relative; background: radial-gradient(circle at 50% 35%, #192238 0%, #0a0d14 78%); overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas.dragging { cursor: grabbing; }
+  canvas.joint-hover { cursor: move; }
+  .vp-hud {
+    position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto;
+  }
+  .vp-hud button { padding: 4px 8px; font-size: 11px; background: rgba(19,23,34,0.82); backdrop-filter: blur(6px); }
+  .vp-hud button.active { border-color: var(--accent); color: var(--accent); }
+  .vp-info {
+    position: absolute; bottom: 10px; left: 12px; font-size: 11px; color: var(--muted);
+    background: rgba(12,14,20,0.72); padding: 4px 8px; border-radius: 5px; pointer-events: none;
+  }
+  .vp-qa {
+    position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; flex-direction: column; align-items: flex-end; pointer-events: none;
+  }
+
+  .sidebar { display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--border); min-height: 0; }
+  .side-head { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted); }
+  .quick-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: #0f131c; }
+  .quick-bar button { padding: 3px 7px; font-size: 10.5px; font-weight: 600; }
+  textarea#editor {
+    flex: 1; width: 100%; resize: none; border: 0; outline: 0; padding: 10px 12px;
+    background: #0d1018; color: #dbeafe; font: 12.5px/1.55 "Cascadia Code", Consolas, monospace;
+    tab-size: 2;
+  }
+  .error-box {
+    max-height: 76px; overflow: auto; padding: 6px 10px; font-size: 11px;
+    background: #2c0b11; color: #fecaca; border-top: 1px solid #7f1d1d; display: none;
+    font-family: Consolas, monospace;
+  }
+  .status-bar { padding: 5px 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+
+  .timeline { background: var(--panel); border-top: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .tl-controls { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--border); }
+  .tl-controls label { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .frame-readout { font: 700 12px Consolas, monospace; color: var(--accent); min-width: 112px; }
+  .tl-tracks { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; padding: 6px 12px 10px; cursor: pointer; }
+  .track { position: relative; height: 24px; margin-bottom: 5px; display: flex; align-items: center; }
+  .track-label { width: 78px; font-size: 11px; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+  .track-lane { position: relative; flex: 1; height: 20px; background: #0c0f16; border: 1px solid #1f2638; border-radius: 4px; overflow: hidden; }
+  .beat {
+    position: absolute; top: 1px; bottom: 1px; border-radius: 3px; font-size: 10px; font-weight: 700;
+    color: #0b0f19; padding: 0 5px; display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+  }
+  .key-dot {
+    position: absolute; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--gold); border: 1px solid #fff; pointer-events: none;
+  }
+  .playhead {
+    position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .ruler { margin-left: 78px; height: 14px; position: relative; font-size: 9px; color: var(--muted); margin-bottom: 4px; }
+  .ruler span { position: absolute; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">⚡ AMEA <span>Motion Studio</span> <span class="badge">SakugaScript .skg</span></div>
+    <select id="presetSelect" title="Load Starter Choreography"></select>
+    <button id="compileBtn" class="primary" title="Ctrl+Enter">▶ Compile</button>
+    <div class="spacer"></div>
+    <span id="qaBadge" class="badge">Ready</span>
+    <button id="saveSkgBtn" title="Download .skg file">Save .skg</button>
+    <button id="exportPyBtn">Export Blender</button>
+    <button id="buildBlendBtn" class="export">Build .blend</button>
+  </header>
+
+  <main>
+    <div class="viewport-wrap">
+      <canvas id="vp"></canvas>
+      <div class="vp-hud">
+        <button data-cam="side" class="active">Side</button>
+        <button data-cam="3d">3D</button>
+        <button data-cam="front">Front</button>
+        <button data-cam="top">Top</button>
+        <button id="onionBtn" class="active">Onion Skin</button>
+        <button id="trailBtn" class="active">Blade Trails</button>
+        <button id="vfxBtn" class="active">VFX</button>
+      </div>
+      <div class="vp-qa" id="vpQa"></div>
+      <div class="vp-info" id="vpInfo">Drag empty space to orbit • Scroll to zoom • Drag any colored joint to pose &amp; write <code>key</code> override</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <span>SAKUGASCRIPT (.skg)</span>
+        <span class="spacer"></span>
+        <select id="targetActor" title="Actor for +beat buttons"></select>
+      </div>
+      <div class="quick-bar">
+        <button data-act="sprint">+ sprint</button>
+        <button data-act="jump_kick">+ jump_kick</button>
+        <button data-act="slide">+ slide</button>
+        <button data-act="slash">+ slash</button>
+        <button data-act="kick">+ kick</button>
+        <button data-act="punch">+ punch</button>
+        <button data-act="roll">+ roll</button>
+        <button data-act="wall_slide">+ wall_slide</button>
+        <button data-act="guard">+ guard</button>
+      </div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="error-box" id="errorBox"></div>
+      <div class="status-bar">
+        <span id="statusMsg">Idle</span>
+        <span>Ctrl+Enter: Compile • Space: Play</span>
+      </div>
+    </aside>
+  </main>
+
+  <section class="timeline">
+    <div class="tl-controls">
+      <button id="prevBtn" title="←">⏮</button>
+      <button id="playBtn" class="primary" title="Space">▶ Play</button>
+      <button id="nextBtn" title="→">⏭</button>
+      <div class="frame-readout" id="frameReadout">F 001 / 096</div>
+      <label><input type="checkbox" id="twosChk" /> On Twos (12 fps)</label>
+      <label><input type="checkbox" id="loopChk" checked /> Loop</label>
+      <div class="spacer"></div>
+      <button id="clearKeysBtn">Clear frame keys</button>
+    </div>
+    <div class="tl-tracks" id="tlTracks">
+      <div class="ruler" id="tlRuler"></div>
+      <div id="trackRows"></div>
+      <div class="playhead" id="playhead"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const BONES = [
+  ["hips","spine"],["spine","chest"],["chest","neck"],["neck","head"],
+  ["chest","shoulder_L"],["shoulder_L","upper_arm_L"],["upper_arm_L","lower_arm_L"],["lower_arm_L","hand_L"],
+  ["chest","shoulder_R"],["shoulder_R","upper_arm_R"],["upper_arm_R","lower_arm_R"],["lower_arm_R","hand_R"],
+  ["hips","upper_leg_L"],["upper_leg_L","lower_leg_L"],["lower_leg_L","foot_L"],["foot_L","toe_L"],
+  ["hips","upper_leg_R"],["upper_leg_R","lower_leg_R"],["lower_leg_R","foot_R"],["foot_R","toe_R"],
+];
+
+const state = {
+  data: null, frame: 0, playing: false, lastTs: 0,
+  camYaw: 0.0, camPitch: 0.14, camDist: 7.4, camTarget: [0, 0, 1.05],
+  onion: true, trails: true, showVfx: true,
+  hoverJoint: null, dragJoint: null, orbitDrag: null,
+  presets: {},
+};
+
+const vp = document.getElementById("vp");
+const ctx = vp.getContext("2d");
+const editor = document.getElementById("editor");
+const errorBox = document.getElementById("errorBox");
+const statusMsg = document.getElementById("statusMsg");
+const qaBadge = document.getElementById("qaBadge");
+const vpQa = document.getElementById("vpQa");
+const frameReadout = document.getElementById("frameReadout");
+const playhead = document.getElementById("playhead");
+const tlTracks = document.getElementById("tlTracks");
+
+function resize() {
+  const r = vp.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  vp.width = Math.max(1, Math.floor(r.width * dpr));
+  vp.height = Math.max(1, Math.floor(r.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+window.addEventListener("resize", resize);
+
+function camBasis() {
+  const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+  const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+  // Camera sits around (tx, ty, tz) looking inward; +X right, +Y forward/depth, +Z up
+  const fwd = [-sy * cp, cy * cp, -sp];
+  const right = [cy, sy, 0];
+  const up = [
+    right[1] * fwd[2] - right[2] * fwd[1],
+    right[2] * fwd[0] - right[0] * fwd[2],
+    right[0] * fwd[1] - right[1] * fwd[0],
+  ];
+  const pos = [
+    state.camTarget[0] - fwd[0] * state.camDist,
+    state.camTarget[1] - fwd[1] * state.camDist,
+    state.camTarget[2] - fwd[2] * state.camDist,
+  ];
+  return { pos, right, up, fwd };
+}
+
+function project(pt, cb, w, h) {
+  const dx = pt[0] - cb.pos[0], dy = pt[1] - cb.pos[1], dz = pt[2] - cb.pos[2];
+  const x = dx * cb.right[0] + dy * cb.right[1] + dz * cb.right[2];
+  const y = dx * cb.up[0] + dy * cb.up[1] + dz * cb.up[2];
+  const z = dx * cb.fwd[0] + dy * cb.fwd[1] + dz * cb.fwd[2];
+  if (z <= 0.1) return null;
+  const f = Math.min(w, h) * 1.18;
+  return { sx: w * 0.5 + (x / z) * f, sy: h * 0.5 - (y / z) * f, z, f };
+}
+
+function drawGrid(cb, w, h) {
+  ctx.lineWidth = 1;
+  for (let i = -6; i <= 6; i++) {
+    const a = project([i, -4, 0], cb, w, h), b = project([i, 4, 0], cb, w, h);
+    if (a && b) {
+      ctx.strokeStyle = i === 0 ? "rgba(56,189,248,0.35)" : "rgba(148,163,184,0.12)";
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+  }
+  for (let j = -4; j <= 4; j++) {
+    const a = project([-6, j, 0], cb, w, h), b = project([6, j, 0], cb, w, h);
+    if (a && b) {
+      ctx.strokeStyle = j === 0 ? "rgba(244,114,182,0.30)" : "rgba(148,163,184,0.12)";
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+  }
+}
+
+function drawBox(pos, size, cb, w, h) {
+  const [cx,cy,cz] = pos, [sx,sy,sz] = size.map(v => v * 0.5);
+  const corners = [
+    [cx-sx,cy-sy,cz-sz],[cx+sx,cy-sy,cz-sz],[cx+sx,cy+sy,cz-sz],[cx-sx,cy+sy,cz-sz],
+    [cx-sx,cy-sy,cz+sz],[cx+sx,cy-sy,cz+sz],[cx+sx,cy+sy,cz+sz],[cx-sx,cy+sy,cz+sz],
+  ].map(p => project(p, cb, w, h));
+  if (corners.some(c => !c)) return;
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = "rgba(148,163,184,0.45)";
+  ctx.lineWidth = 1.4;
+  edges.forEach(([a,b]) => { ctx.beginPath(); ctx.moveTo(corners[a].sx, corners[a].sy); ctx.lineTo(corners[b].sx, corners[b].sy); ctx.stroke(); });
+}
+
+function drawActor(actor, fi, jMap, cb, w, h, alpha = 1.0, isGhost = false) {
+  const pts = actor.frames[fi];
+  if (!pts) return;
+  const proj = pts.map(p => project(p, cb, w, h));
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // Shadow oval under hips on floor
+  if (!isGhost) {
+    const hip = pts[jMap["hips"]];
+    const sh = project([hip[0], hip[1], 0.01], cb, w, h);
+    if (sh) {
+      ctx.fillStyle = "rgba(0,0,0,0.42)";
+      ctx.beginPath(); ctx.ellipse(sh.sx, sh.sy, Math.max(10, 120 / sh.z), Math.max(4, 34 / sh.z), 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Bones (stylized anime tapered strokes)
+  BONES.forEach(([a,b]) => {
+    const pa = proj[jMap[a]], pb = proj[jMap[b]];
+    if (!pa || !pb) return;
+    const isTorso = ["hips","spine","chest","neck"].includes(a);
+    ctx.strokeStyle = isGhost ? actor.color : (isTorso ? "#e2e8f0" : actor.color);
+    ctx.lineWidth = isGhost ? 2 : (isTorso ? Math.max(4, 64 / pa.z) : Math.max(3, 38 / pa.z));
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke();
+  });
+
+  // Katana blade + trail
+  if (actor.weapon === "katana" && !isGhost) {
+    const hR = pts[jMap["hand_R"]], eR = pts[jMap["lower_arm_R"]];
+    const dir = [hR[0]-eR[0], hR[1]-eR[1], hR[2]-eR[2]];
+    const ln = Math.hypot(...dir) || 1;
+    const tip = [hR[0] + dir[0]/ln*0.95, hR[1] + dir[1]/ln*0.95, hR[2] + dir[2]/ln*0.95 + 0.12];
+    const ph = project(hR, cb, w, h), pt = project(tip, cb, w, h);
+    if (ph && pt) {
+      ctx.strokeStyle = actor.color; ctx.lineWidth = 6; ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.moveTo(ph.sx, ph.sy); ctx.lineTo(pt.sx, pt.sy); ctx.stroke();
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.2; ctx.globalAlpha = 1.0;
+      ctx.beginPath(); ctx.moveTo(ph.sx, ph.sy); ctx.lineTo(pt.sx, pt.sy); ctx.stroke();
+    }
+    if (state.trails) {
+      ctx.strokeStyle = actor.color; ctx.lineWidth = 3;
+      const trailPts = [];
+      for (let d = 6; d >= 0; d--) {
+        const tf = fi - d;
+        if (tf < 0) continue;
+        const fp = actor.frames[tf], a0 = fp[jMap["hand_R"]], a1 = fp[jMap["lower_arm_R"]];
+        const dd = [a0[0]-a1[0], a0[1]-a1[1], a0[2]-a1[2]], ll = Math.hypot(...dd) || 1;
+        const p = project([a0[0]+dd[0]/ll*0.95, a0[1]+dd[1]/ll*0.95, a0[2]+dd[2]/ll*0.95+0.12], cb, w, h);
+        if (p) trailPts.push(p);
+      }
+      if (trailPts.length > 1) {
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.moveTo(trailPts[0].sx, trailPts[0].sy);
+        trailPts.slice(1).forEach(p => ctx.lineTo(p.sx, p.sy));
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Head silhouette
+  const hp = proj[jMap["head"]];
+  if (hp) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = isGhost ? actor.color : "#0f172a";
+    ctx.strokeStyle = actor.color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(hp.sx, hp.sy, Math.max(6, 78 / hp.z), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  // Draggable interactive joint handles!
+  if (!isGhost) {
+    const keySet = new Set(actor.keys.filter(k => k.frame === fi + 1).map(k => k.joint));
+    pts.forEach((p, idx) => {
+      const pr = proj[idx]; if (!pr) return;
+      const jName = state.data.joint_names[idx];
+      const isHover = state.hoverJoint && state.hoverJoint.actor === actor.name && state.hoverJoint.joint === jName;
+      const isKey = keySet.has(jName);
+      ctx.fillStyle = isHover ? "#fff" : (isKey ? "#f59e0b" : actor.color);
+      ctx.strokeStyle = "#0b0f19"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(pr.sx, pr.sy, isHover ? 6.5 : (isKey ? 5.2 : 3.4), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  }
+  ctx.restore();
+}
+
+function drawVfx(cb, w, h, f1) {
+  if (!state.showVfx || !state.data) return;
+  for (const ev of state.data.vfx) {
+    if (ev.type === "impact_flash" && Math.abs(f1 - ev.frame) <= 1) {
+      ctx.fillStyle = "rgba(255,255,255,0.42)";
+      ctx.fillRect(0, 0, w, h);
+    } else if (ev.type === "speed_lines" && f1 >= ev.start && f1 <= ev.end) {
+      ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1.6;
+      const cx = w * 0.5, cy = h * 0.5;
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + f1 * 0.09;
+        const r0 = Math.min(w, h) * 0.34, r1 = Math.max(w, h) * 0.68;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
+      }
+    } else if (ev.type === "shockwave" && f1 >= ev.frame - 2 && f1 <= ev.frame + 12) {
+      const u = (f1 - (ev.frame - 2)) / 14;
+      const act = state.data.actors[ev.actor];
+      const cp = act ? project(act.frames[Math.min(act.frames.length-1, f1-1)][2], cb, w, h) : { sx: w/2, sy: h/2 };
+      if (cp) {
+        ctx.strokeStyle = `rgba(56,189,248,${(1-u)*0.85})`; ctx.lineWidth = 4 * (1-u) + 1;
+        ctx.beginPath(); ctx.arc(cp.sx, cp.sy, 20 + u * 210, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+  }
+}
+
+function draw() {
+  const w = vp.clientWidth, h = vp.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  const cb = camBasis();
+  drawGrid(cb, w, h);
+  if (!state.data) return;
+
+  const jMap = {};
+  state.data.joint_names.forEach((n, i) => jMap[n] = i);
+  const fi = Math.max(0, Math.min(state.data.total_frames - 1, state.frame));
+
+  // Walls
+  state.data.walls.forEach(wl => drawBox(wl.pos, wl.size, cb, w, h));
+
+  // Onion skinning (prev 2 & next 1 frame!)
+  if (state.onion) {
+    Object.values(state.data.actors).forEach(ac => {
+      if (fi >= 3) drawActor(ac, fi - 3, jMap, cb, w, h, 0.16, true);
+      if (fi + 3 < state.data.total_frames) drawActor(ac, fi + 3, jMap, cb, w, h, 0.12, true);
+    });
+  }
+
+  Object.values(state.data.actors).forEach(ac => drawActor(ac, fi, jMap, cb, w, h, 1.0, false));
+  drawVfx(cb, w, h, fi + 1);
+
+  if (state.hoverJoint) {
+    ctx.fillStyle = "rgba(15,23,42,0.88)";
+    ctx.fillRect(state.hoverJoint.sx + 10, state.hoverJoint.sy - 20, 130, 20);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "11px Consolas, monospace";
+    ctx.fillText(`${state.hoverJoint.actor}.${state.hoverJoint.joint}`, state.hoverJoint.sx + 16, state.hoverJoint.sy - 6);
+  }
+
+  frameReadout.textContent = `F ${String(fi + 1).padStart(3, "0")} / ${String(state.data.total_frames).padStart(3, "0")}`;
+  const lane = document.querySelector(".track-lane");
+  if (lane) {
+    const lr = lane.getBoundingClientRect(), tr = tlTracks.getBoundingClientRect();
+    const u = fi / Math.max(1, state.data.total_frames - 1);
+    playhead.style.left = `${(lr.left - tr.left) + u * lr.width}px`;
+  }
+}
+
+function hitTestJoint(mx, my) {
+  if (!state.data) return null;
+  const w = vp.clientWidth, h = vp.clientHeight, cb = camBasis();
+  const fi = state.frame;
+  let best = null, bestD = 12;
+  for (const ac of Object.values(state.data.actors)) {
+    const pts = ac.frames[fi]; if (!pts) continue;
+    pts.forEach((p, idx) => {
+      const pr = project(p, cb, w, h); if (!pr) return;
+      const d = Math.hypot(pr.sx - mx, pr.sy - my);
+      if (d < bestD) { bestD = d; best = { actor: ac.name, joint: state.data.joint_names[idx], idx, sx: pr.sx, sy: pr.sy, pt: [...p], z: pr.z, f: pr.f }; }
+    });
+  }
+  return best;
+}
+
+vp.addEventListener("pointerdown", e => {
+  const r = vp.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const hit = hitTestJoint(mx, my);
+  if (hit) {
+    state.dragJoint = { ...hit, startX: mx, startY: my };
+    state.playing = false; document.getElementById("playBtn").textContent = "▶ Play";
+  } else {
+    state.orbitDrag = { x: e.clientX, y: e.clientY, yaw: state.camYaw, pitch: state.camPitch };
+    vp.classList.add("dragging");
+  }
+  vp.setPointerCapture(e.pointerId);
+});
+
+vp.addEventListener("pointermove", e => {
+  const r = vp.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (state.dragJoint) {
+    const cb = camBasis();
+    const dj = state.dragJoint;
+    const scale = dj.z / dj.f;
+    const dx = (mx - dj.startX) * scale, dy = -(my - dj.startY) * scale;
+    const np = [
+      dj.pt[0] + cb.right[0] * dx + cb.up[0] * dy,
+      dj.pt[1] + cb.right[1] * dx + cb.up[1] * dy,
+      Math.max(0.02, dj.pt[2] + cb.right[2] * dx + cb.up[2] * dy),
+    ];
+    state.data.actors[dj.actor].frames[state.frame][dj.idx] = np;
+    state.hoverJoint = { ...dj, sx: mx, sy: my, pt: np };
+    draw();
+  } else if (state.orbitDrag) {
+    state.camYaw = state.orbitDrag.yaw - (e.clientX - state.orbitDrag.x) * 0.008;
+    state.camPitch = Math.max(-0.5, Math.min(1.45, state.orbitDrag.pitch + (e.clientY - state.orbitDrag.y) * 0.006));
+    draw();
+  } else {
+    state.hoverJoint = hitTestJoint(mx, my);
+    vp.classList.toggle("joint-hover", Boolean(state.hoverJoint));
+    draw();
+  }
+});
+
+vp.addEventListener("pointerup", async e => {
+  if (state.dragJoint) {
+    const dj = state.dragJoint;
+    const np = state.data.actors[dj.actor].frames[state.frame][dj.idx];
+    upsertKeyOverride(state.frame + 1, dj.actor, dj.joint, np);
+    state.dragJoint = null;
+    await compileScript();
+  }
+  state.orbitDrag = null;
+  vp.classList.remove("dragging");
+});
+
+vp.addEventListener("wheel", e => {
+  e.preventDefault();
+  state.camDist = Math.max(2.6, Math.min(18.0, state.camDist + e.deltaY * 0.006));
+  draw();
+}, { passive: false });
+
+function upsertKeyOverride(frame, actor, joint, xyz) {
+  const fmt = `${xyz[0].toFixed(2)},${xyz[1].toFixed(2)},${xyz[2].toFixed(2)}`;
+  const newLine = `key ${frame} ${actor} ${joint} ${fmt}`;
+  const re = new RegExp(`^key\\s+${frame}\\s+${actor}\\s+${joint}\\s+.*$`);
+  const lines = editor.value.split("\n");
+  const idx = lines.findIndex(l => re.test(l.trim()));
+  if (idx >= 0) lines[idx] = newLine;
+  else lines.push(newLine);
+  editor.value = lines.join("\n");
+}
+
+function buildTimeline() {
+  const rows = document.getElementById("trackRows");
+  const ruler = document.getElementById("tlRuler");
+  rows.innerHTML = ""; ruler.innerHTML = "";
+  if (!state.data) return;
+  const T = state.data.total_frames;
+
+  for (let f = 1; f <= T; f += Math.max(12, Math.round(T / 8))) {
+    const s = document.createElement("span");
+    s.textContent = f;
+    s.style.left = `${((f - 1) / Math.max(1, T - 1)) * 100}%`;
+    ruler.appendChild(s);
+  }
+
+  for (const ac of Object.values(state.data.actors)) {
+    const tr = document.createElement("div"); tr.className = "track";
+    const lb = document.createElement("div"); lb.className = "track-label"; lb.textContent = ac.name; lb.style.color = ac.color;
+    const lane = document.createElement("div"); lane.className = "track-lane";
+    ac.beats.forEach(b => {
+      const el = document.createElement("div"); el.className = "beat";
+      el.style.left = `${((b.start - 1) / T) * 100}%`;
+      el.style.width = `${Math.max(2, ((b.end - b.start + 1) / T) * 100)}%`;
+      el.style.background = ac.color;
+      el.textContent = b.vfx ? `${b.action} ⚡` : b.action;
+      lane.appendChild(el);
+    });
+    ac.keys.forEach(k => {
+      const d = document.createElement("div"); d.className = "key-dot";
+      d.style.left = `${((k.frame - 1) / Math.max(1, T - 1)) * 100}%`;
+      lane.appendChild(d);
+    });
+    tr.appendChild(lb); tr.appendChild(lane); rows.appendChild(tr);
+  }
+
+  if (state.data.cams.length) {
+    const tr = document.createElement("div"); tr.className = "track";
+    const lb = document.createElement("div"); lb.className = "track-label"; lb.textContent = "camera";
+    const lane = document.createElement("div"); lane.className = "track-lane";
+    state.data.cams.forEach(c => {
+      const el = document.createElement("div"); el.className = "beat";
+      el.style.left = `${((c.start - 1) / T) * 100}%`;
+      el.style.width = `${Math.max(2, ((c.end - c.start + 1) / T) * 100)}%`;
+      el.style.background = "#38bdf8";
+      el.textContent = c.shake > 0 ? `${c.preset} ~` : c.preset;
+      lane.appendChild(el);
+    });
+    tr.appendChild(lb); tr.appendChild(lane); rows.appendChild(tr);
+  }
+}
+
+tlTracks.addEventListener("pointerdown", e => {
+  const scrub = ev => {
+    const lane = document.querySelector(".track-lane"); if (!lane || !state.data) return;
+    const r = lane.getBoundingClientRect();
+    const u = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
+    state.frame = Math.round(u * (state.data.total_frames - 1));
+    draw();
+  };
+  scrub(e);
+  const mv = ev => scrub(ev);
+  const up = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
+  window.addEventListener("pointermove", mv);
+  window.addEventListener("pointerup", up);
+});
+
+async function compileScript() {
+  const t0 = performance.now();
+  statusMsg.textContent = "Compiling...";
+  const res = await fetch("/api/compile", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ source: editor.value }),
+  });
+  const json = await res.json();
+  if (!json.ok) {
+    errorBox.style.display = "block"; errorBox.textContent = json.error;
+    qaBadge.textContent = "Syntax Error"; qaBadge.className = "badge err";
+    statusMsg.textContent = "Error";
+    return;
+  }
+  errorBox.style.display = "none";
+  state.data = json;
+  state.frame = Math.min(state.frame, json.total_frames - 1);
+
+  const actorSel = document.getElementById("targetActor");
+  const curA = actorSel.value;
+  actorSel.innerHTML = Object.keys(json.actors).map(n => `<option value="${n}">${n}</option>`).join("");
+  if (curA && json.actors[curA]) actorSel.value = curA;
+
+  vpQa.innerHTML = "";
+  let worst = "STUDIO";
+  for (const [n, q] of Object.entries(json.qa)) {
+    const b = document.createElement("span");
+    b.className = `badge ${q.verdict === "STUDIO" ? "ok" : (q.verdict === "GOOD" ? "warn" : "err")}`;
+    b.textContent = `${n}: ${q.verdict} • pop=${q.max_frame_pop_m}m • pen=${q.floor_penetrations}`;
+    vpQa.appendChild(b);
+    if (q.verdict === "REJECT") worst = "REJECT";
+    else if (q.verdict === "GOOD" && worst === "STUDIO") worst = "GOOD";
+  }
+  qaBadge.textContent = `QA: ${worst}`;
+  qaBadge.className = `badge ${worst === "STUDIO" ? "ok" : (worst === "GOOD" ? "warn" : "err")}`;
+  statusMsg.textContent = `Compiled ${json.total_frames}f in ${Math.round(performance.now() - t0)} ms`;
+  buildTimeline();
+  draw();
+}
+
+function tick(ts) {
+  if (state.playing && state.data) {
+    const stepFps = document.getElementById("twosChk").checked ? state.data.fps * 0.5 : state.data.fps;
+    const step = document.getElementById("twosChk").checked ? 2 : 1;
+    if (ts - state.lastTs >= 1000 / stepFps) {
+      state.lastTs = ts;
+      state.frame += step;
+      if (state.frame >= state.data.total_frames) {
+        if (document.getElementById("loopChk").checked) state.frame = 0;
+        else { state.frame = state.data.total_frames - 1; state.playing = false; document.getElementById("playBtn").textContent = "▶ Play"; }
+      }
+      draw();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+document.getElementById("compileBtn").onclick = compileScript;
+document.getElementById("playBtn").onclick = () => {
+  state.playing = !state.playing;
+  document.getElementById("playBtn").textContent = state.playing ? "⏸ Pause" : "▶ Play";
+};
+document.getElementById("prevBtn").onclick = () => { state.frame = Math.max(0, state.frame - 1); draw(); };
+document.getElementById("nextBtn").onclick = () => { if (state.data) state.frame = Math.min(state.data.total_frames - 1, state.frame + 1); draw(); };
+document.getElementById("clearKeysBtn").onclick = () => {
+  const f1 = state.frame + 1;
+  editor.value = editor.value.split("\n").filter(l => !new RegExp(`^\\s*key\\s+${f1}\\s+`).test(l)).join("\n");
+  compileScript();
+};
+document.getElementById("saveSkgBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([editor.value], { type: "text/plain" }));
+  a.download = "scene.skg"; a.click();
+};
+async function doExport(runBlender) {
+  statusMsg.textContent = runBlender ? "Building .blend in Cycles..." : "Exporting Blender script...";
+  const res = await fetch("/api/export", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ source: editor.value, run_blender: runBlender }),
+  });
+  const j = await res.json();
+  statusMsg.textContent = j.ok ? j.message : `Export error: ${j.error}`;
+  if (!j.ok) { errorBox.style.display = "block"; errorBox.textContent = j.error; }
+}
+document.getElementById("exportPyBtn").onclick = () => doExport(false);
+document.getElementById("buildBlendBtn").onclick = () => doExport(true);
+
+document.querySelectorAll("[data-cam]").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const m = btn.dataset.cam;
+  if (m === "side") { state.camYaw = 0; state.camPitch = 0.08; state.camDist = 7.4; }
+  else if (m === "front") { state.camYaw = Math.PI * 0.5; state.camPitch = 0.08; state.camDist = 7.4; }
+  else if (m === "top") { state.camYaw = 0; state.camPitch = 1.42; state.camDist = 9.0; }
+  else { state.camYaw = 0.52; state.camPitch = 0.28; state.camDist = 7.8; }
+  draw();
+});
+document.getElementById("onionBtn").onclick = e => { state.onion = !state.onion; e.target.classList.toggle("active", state.onion); draw(); };
+document.getElementById("trailBtn").onclick = e => { state.trails = !state.trails; e.target.classList.toggle("active", state.trails); draw(); };
+document.getElementById("vfxBtn").onclick = e => { state.showVfx = !state.showVfx; e.target.classList.toggle("active", state.showVfx); draw(); };
+
+document.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => {
+  const actor = document.getElementById("targetActor").value || "kuro";
+  const T = state.data ? state.data.total_frames : 96;
+  const s = T + 1, e = T + 18;
+  editor.value = editor.value.trimEnd() + `\n${String(s).padStart(2,"0")}-${String(e).padStart(2,"0")}  ${actor} ${btn.dataset.act}`;
+  compileScript();
+});
+
+editor.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); compileScript(); }
+});
+window.addEventListener("keydown", e => {
+  if (document.activeElement === editor) return;
+  if (e.code === "Space") { e.preventDefault(); document.getElementById("playBtn").click(); }
+  else if (e.code === "ArrowLeft") document.getElementById("prevBtn").click();
+  else if (e.code === "ArrowRight") document.getElementById("nextBtn").click();
+});
+
+async function init() {
+  const res = await fetch("/api/presets");
+  const j = await res.json();
+  state.presets = j.presets;
+  const sel = document.getElementById("presetSelect");
+  sel.innerHTML = Object.keys(j.presets).map(k => `<option value="${k}">${k}</option>`).join("");
+  sel.onchange = () => { editor.value = state.presets[sel.value]; state.frame = 0; compileScript(); };
+  editor.value = state.presets[Object.keys(j.presets)[0]];
+  document.getElementById("buildBlendBtn").disabled = !j.blender_found;
+  resize();
+  await compileScript();
+  requestAnimationFrame(tick);
+}
+init();
+</script>
+</body>
+</html>

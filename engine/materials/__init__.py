@@ -1,0 +1,38 @@
+"""Anti-plastic procedural PBR materials for AMEA Studio v3."""
+from .pbr_library import (
+    anodized_metal_mat,
+    botanical_leaf_mat,
+    clay_vinyl_mat,
+    cyclorama_mat,
+    emissive_glass_mat,
+    frosted_glass_mat,
+    glass_visor_mat,
+    lacquer_wood_mat,
+    skyscraper_window_mat,
+    stoneware_mat,
+    studio_emissive_mat,
+    terracotta_mat,
+    weathered_concrete_mat,
+    wet_concrete_mat,
+    wood_mat,
+    yarn_cord_mat,
+)
+
+__all__ = [
+    "anodized_metal_mat",
+    "botanical_leaf_mat",
+    "clay_vinyl_mat",
+    "cyclorama_mat",
+    "emissive_glass_mat",
+    "frosted_glass_mat",
+    "glass_visor_mat",
+    "lacquer_wood_mat",
+    "skyscraper_window_mat",
+    "stoneware_mat",
+    "studio_emissive_mat",
+    "terracotta_mat",
+    "weathered_concrete_mat",
+    "wet_concrete_mat",
+    "wood_mat",
+    "yarn_cord_mat",
+]

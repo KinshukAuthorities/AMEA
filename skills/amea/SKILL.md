@@ -1,30 +1,27 @@
 ---
 name: amea
-description: Create, recreate, or edit 2D anime animation with ChatGPT computer control, computer-vision review, editable production assets, contextual sound and playable delivery. Use for AMEA animation production requests.
+description: Direct, build, animate, audit, finish, and deliver procedural 3D cinema (default AMEA Studio v3 in Blender Cycles GPU) or optional drawn-2D Grease Pencil / cel-anime videos entirely by code with zero external models. Use for AMEA animation production requests.
 ---
 
-# AMEA — Anime Engineer Anything
+# AMEA — Animation Engineer Anything
 
-This workflow targets ChatGPT with actual computer-control, visual-inspection and workspace tools. Read [ChatGPT execution](references/chatgpt-execution.md) and verify those capabilities rather than assuming a text session can operate installed software.
+Read [canonical workflow selection](references/workflow-selection.md) first. **It is the routing authority within AMEA:**
+- **Default for ALL unspecified video/animation requests (`workflow_id: studio-3d`)**: Automatically use **[AMEA Studio v3](../amea-studio/SKILL.md)** — Cycles GPU (`OPTIX`/`CUDA` + OIDN), SDF/lathe/bevel/braided geometry, anti-plastic PBR materials, warm-vs-cool studio or cinematic lighting with soft grounded contact shadows, dynamic multi-shot 3D camera choreography with DOF and motion blur, monotone spline + damped-spring acting, automated numerical QA probes, visual proof-still gating, 16-bit optical finishing, and beat-synced 48 kHz stereo audio. **The user never needs to mention lighting, shadows, cameras, depth, bloom, or QA.**
+- **Explicit 2D / Grease Pencil requests (`workflow_id: drawn-2d`)**: Use [drawn anime construction](references/drawn-anime.md) and [Blender 2D execution](references/blender-2d.md).
+- **Explicit declarative cel-anime JSON requests (`workflow_id: anime-json`)**: Use `runner.py` + `schema/scene.schema.json`.
 
-Interpret the user's animation request and carry it through the requested stage of production. A source video, characters, dialogue, narration, and a particular subject are optional. Infer unspecified creative decisions from the brief and supplied context; record assumptions and proceed unless missing information materially prevents the requested result.
+Interpret the user's animation request and carry it through the requested stage of production. A source video, characters, dialogue, narration, and style adjectives are optional. Infer unspecified creative, lighting, camera, material, and audio decisions from the brief automatically; record assumptions and proceed without preference questionnaires.
 
-Activation is `Use AMEA:` followed by the request, after these instructions are loaded. The user need not restate continuity, preservation of unaffected content, synchronization, visual review, or export. Perform routine production choices and internal corrections without unnecessary approval pauses.
+Activation is `Use AMEA:` followed by the request, after these instructions are loaded.
 
-Read [canonical workflow selection](references/workflow-selection.md) first. It is the routing authority within AMEA: new unspecified anime requests use constructed drawn 2D in Blender Grease Pencil with agent-authored editable contours. Explicit user requirements and an existing project's medium/software take precedence. Other method guides are conditional, not competing defaults.
-
-Read [first-delivery acceptance](references/first-delivery.md) before production. Preserve the request, track its material requirements through actual evidence, prove the intended route with a representative test appropriate to the requested stage before scaling, and compare the integrated result against the original brief. Final-production requests need a test of the finished method; planning-only or rough-only requests stop at their requested stage. Aim for a satisfactory first delivery through internal iteration; do not make the user discover defects or promise guaranteed satisfaction.
-
-AMEA supports 2D animation only. Depth is authored through perspective, foreshortening, changing views and parallax. Mesh production and rendered-character animation are outside this package.
-
-AMEA supports 2D animation only. Depth uses drawn perspective, foreshortening and parallax.
+Read [first-delivery acceptance](references/first-delivery.md) before production. Preserve the request, prove the hardest hero moment with proof stills + QA probes before full rendering, inspect the rendered frames with vision, repair visible defects, and verify the final encoded MP4.
 
 ## Route by intent
 
-- Original animation: read [amea-create](../amea-create/SKILL.md). References may guide the design without making the task a reconstruction.
+- Original animation: read [amea-create](../amea-create/SKILL.md) (defaults automatically to [amea-studio](../amea-studio/SKILL.md)).
 - Faithful reconstruction of supplied animation: read [amea-recreate](../amea-recreate/SKILL.md).
 - Changes to existing animation: read [amea-edit](../amea-edit/SKILL.md).
-- Resolve medium, software and method through [canonical workflow selection](references/workflow-selection.md) and record them. Reuse explicit or inherited choices; otherwise use the documented drawn-2D/Blender default. Read [software selection](references/software-selection.md) for capability checks and genuine unresolved choices.
+- Resolve medium, software, and method through [canonical workflow selection](references/workflow-selection.md) and record them. Reuse explicit or inherited choices; otherwise use the `studio-3d` default. Read [software selection](references/software-selection.md) for capability checks.
 - Combine modes when different shots require different work. Video attachment alone does not determine intent. If an essential input is missing, continue independent planning and ask only for that input.
 
 Read [2D design and assets](references/2d-assets.md), [drawn anime construction](references/drawn-anime.md), [production](references/production.md) and [review](references/review.md) for drawing work. Read [Blender 2D execution](references/blender-2d.md) when Blender is selected, or [Krita execution](references/krita.md) when Krita is selected. Read [asset generation](references/asset-generation.md) when creating optional generated 2D references, [source analysis](references/source-analysis.md) for source media, and [audio](references/audio.md) for sound. The [drawing helper format](references/project-format.md) applies only to its supported workflow.

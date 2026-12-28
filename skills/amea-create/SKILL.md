@@ -1,13 +1,13 @@
 ---
 name: amea-create
-description: Produce original 2D anime animation from a creative brief and optional references, without requiring source footage, using the user's chosen software.
+description: Produce original cinematic 3D (default AMEA Studio v3 in Blender Cycles GPU) or optional drawn-2D / cel-anime videos from a short creative brief, with automatic lighting, shadows, PBR lookdev, dynamic camera choreography, QA probes, optical finishing, and stereo sound.
 ---
 
 # AMEA Original Animation
 
-Select the method using [canonical workflow selection](../amea/references/workflow-selection.md). A new unspecified anime brief uses authored drawn 2D in Blender Grease Pencil; generation and cutout methods require an explicit selection. Do not restart software selection or choose an alternate backend independently.
+Select the method using [canonical workflow selection](../amea/references/workflow-selection.md). **Any new unspecified brief automatically uses `studio-3d` ([AMEA Studio v3](../amea-studio/SKILL.md))**: Cycles GPU, SDF/lathe/bevel/braided geometry, anti-plastic PBR, warm-vs-cool studio/cinematic lighting and soft shadows, dynamic multi-shot 3D cameras with DOF and motion blur, spline+spring acting, QA probes, proof-still review, 16-bit optical finishing, and beat-synced stereo audio. Even a minimal request like *"use amea skills to make 1 video of 2 fighters fighting"* receives full studio-grade cinematography, lighting, contact shadows, materials, motion, finishing, and sound automatically — unless the user explicitly asks for `drawn-2d`, `anime-json`, or another style.
 
-For 2D use the [production workflow](../amea/references/production.md) and [drawn anime construction](../amea/references/drawn-anime.md). Use [Blender 2D execution](../amea/references/blender-2d.md) for Blender, or the [Krita guide](../amea/references/krita.md) and [drawing helper format](../amea/references/project-format.md) for selected Krita work. Read [asset generation](../amea/references/asset-generation.md) only for an applicable selected generation method, [review](../amea/references/review.md), and [audio](../amea/references/audio.md) for sound timing. Inherit resolved medium/software/method choices from the shared contract.
+Only switch to [production workflow](../amea/references/production.md), [drawn anime construction](../amea/references/drawn-anime.md), and [Blender 2D execution](../amea/references/blender-2d.md) / [Krita guide](../amea/references/krita.md) when the user explicitly requests drawn 2D or inherits an existing 2D project. Read [asset generation](../amea/references/asset-generation.md) only for an explicitly selected generation method, [review](../amea/references/review.md), and [audio](../amea/references/audio.md) for sound timing.
 
 Develop the user's brief into animation. Accept text, sketches, designs, images, audio, or partial work as optional starting material. A source video is not a prerequisite. Retain the user's designs and creative constraints; distinguish supplied facts from newly chosen creative decisions.
 

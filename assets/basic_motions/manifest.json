@@ -1,0 +1,156 @@
+﻿[
+    {
+        "name":  "idle_stand",
+        "file":  "idle_stand.bvh",
+        "cmu_id":  "77_02",
+        "description":  "standing idle",
+        "frames":  938,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/077/77_02.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "idle_ready",
+        "file":  "idle_ready.bvh",
+        "cmu_id":  "77_03",
+        "description":  "ready combat/alert stance",
+        "frames":  985,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/077/77_03.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "walk",
+        "file":  "walk.bvh",
+        "cmu_id":  "07_01",
+        "description":  "neutral forward walk",
+        "frames":  317,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/007/07_01.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "walk_brisk",
+        "file":  "walk_brisk.bvh",
+        "cmu_id":  "81_04",
+        "description":  "brisk forward walk",
+        "frames":  962,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/081/81_04.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "walk_turn_left",
+        "file":  "walk_turn_left.bvh",
+        "cmu_id":  "16_17",
+        "description":  "walk 90-degree left turn",
+        "frames":  519,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_17.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "walk_turn_right",
+        "file":  "walk_turn_right.bvh",
+        "cmu_id":  "16_19",
+        "description":  "walk 90-degree right turn",
+        "frames":  411,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_19.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "run",
+        "file":  "run.bvh",
+        "cmu_id":  "09_01",
+        "description":  "forward run",
+        "frames":  149,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/009/09_01.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "run_stop",
+        "file":  "run_stop.bvh",
+        "cmu_id":  "16_08",
+        "description":  "run/jog to sudden stop",
+        "frames":  240,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_08.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "jump",
+        "file":  "jump.bvh",
+        "cmu_id":  "16_01",
+        "description":  "vertical jump",
+        "frames":  323,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_01.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "jump_forward",
+        "file":  "jump_forward.bvh",
+        "cmu_id":  "16_05",
+        "description":  "forward jump",
+        "frames":  296,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_05.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "jump_high",
+        "file":  "jump_high.bvh",
+        "cmu_id":  "16_03",
+        "description":  "high jump",
+        "frames":  411,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/016/16_03.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "run_leap",
+        "file":  "run_leap.bvh",
+        "cmu_id":  "49_04",
+        "description":  "run into leap",
+        "frames":  252,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/049/49_04.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "duck_dodge",
+        "file":  "duck_dodge.bvh",
+        "cmu_id":  "77_09",
+        "description":  "duck to avoid flying object",
+        "frames":  989,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/077/77_09.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    },
+    {
+        "name":  "jump_ledge",
+        "file":  "jump_ledge.bvh",
+        "cmu_id":  "82_02",
+        "description":  "jump off ledge",
+        "frames":  1809,
+        "frame_time_s":  0.0083333,
+        "fps":  120,
+        "source_url":  "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/082/82_02.bvh",
+        "license":  "CMU Graphics Lab (free for research \u0026 commercial use; no standalone resale)"
+    }
+]

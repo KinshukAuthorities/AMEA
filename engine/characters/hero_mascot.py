@@ -1,0 +1,1 @@
+'intentionally deleted script, it was just a mascot, should not change anything'

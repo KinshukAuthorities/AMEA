@@ -1,0 +1,67 @@
+{
+  "id": "kuro_raijin",
+  "name": "Kuro Raijin (Original Shadow Shinobi)",
+  "author": "AMEA Character Forge",
+  "base_vrm": "assets/samples/vrm_sample.vrm",
+  "proportions": {
+    "height_scale": 1.09,
+    "shoulder_width": 1.11,
+    "hip_width": 0.90,
+    "chest_depth": 1.05,
+    "slim_limbs": 0.95
+  },
+  "face_morph": {
+    "jaw_taper": 0.89,
+    "chin_drop": 0.008,
+    "eye_narrow": 0.80,
+    "reduce_blush": true,
+    "default_expression": {
+      "Face_Blendshape.Fcl_BRW_Angry": 0.60,
+      "Face_Blendshape.Fcl_EYE_Angry": 0.35,
+      "Face_Blendshape.Fcl_MTH_Neutral": 0.45
+    }
+  },
+  "palette": {
+    "skin_hex": "#ecd0bc",
+    "skin_shadow_hex": "#c1927e",
+    "eye_primary_hex": "#ff5c38",
+    "eye_deep_hex": "#4a1014",
+    "eye_glow_hex": "#ffdc88",
+    "hair_hex": "#e4ecfa",
+    "hair_shadow_hex": "#465884",
+    "hair_highlight_hex": "#74efff",
+    "top_hex": "#1d212e",
+    "pants_hex": "#c8263e",
+    "pants_shadow_hex": "#540c1a",
+    "shoe_upper_hex": "#2a3140",
+    "shoe_accent_hex": "#56e4ff",
+    "coat_hex": "#191c26",
+    "coat_shadow_hex": "#0b0d14",
+    "band_hex": "#1e2230",
+    "rim_hex": "#56e4ff",
+    "ink_hex": "#0c0d14"
+  },
+  "hair": {
+    "style": "spiky_messy",
+    "spike_scale": 1.08,
+    "seed": 41,
+    "remove_base_hair": true
+  },
+  "cloth_physics": false,
+  "outfit": {
+    "style": "shinobi_tracksuit",
+    "full_length_pants": true,
+    "hooded_trench_coat": false
+  },
+  "accessories": {
+    "headband": false,
+    "cheek_marks": false
+  },
+  "weapon": {
+    "type": "none"
+  },
+  "lookdev": {
+    "outline_thickness": 0.0020,
+    "light_dir": [-0.74, -0.46, 0.50]
+  }
+}

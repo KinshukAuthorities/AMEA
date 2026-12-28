@@ -1,34 +1,31 @@
-# AMEA — ChatGPT Animation Production Instructions
+# AMEA — Animation Engineer Anything (Master Instructions)
 
-For ChatGPT sessions with verified computer-control, visual-inspection and workspace tools. Load these instructions, then activate with `Use AMEA:` followed by the user's request. Choose original creation, reconstruction, editing, or a combination from intent. No source video is required for original animation. The included sections supply all skill instructions and references. Local helper scripts remain in the AMEA bundle. Overlap independent asset work, story/action/camera planning, setup, sound planning and review with actual available permitted workers. Coordinate shared revisions, dependencies, native-file ownership and desktop input. Infer performance intent from the brief and verify it in moving roughs. Track material request requirements, prove the actual method at the requested stage before scaling, and compare the delivered result against the original request after internal corrections. Read the canonical workflow-selection section first: new unspecified anime requests use authored drawn 2D in Blender Grease Pencil. Explicit user choices and existing project medium/software take precedence. Construction, changing poses and consecutive native review are the default; generation, tracing, cutout methods are explicit alternatives. Default authored 2D requires no generation service. If an explicitly selected generation method's required model or online route is unavailable, explain the blocker, ask which available alternative the user wants, and wait before switching methods, installing an inference stack or downloading a local model. Reuse an existing choice. Computer-vision review of actual playback and rendered frames is the primary quality check; code measurements only support it. Instructions do not grant editor control, media access, image generation, speech tools, credentials or paid-service access. No dependencies or weights are bundled.
+Default workflow (`workflow_id: studio-3d`): **AMEA Studio v3** in headless Blender 5.2+ Cycles GPU (SDF/lathe/bevel/braided geometry, anti-plastic PBR, warm-vs-cool studio/cinematic lighting and soft shadows, multi-shot dynamic 3D camera choreography with DOF and motion blur, monotone spline + spring acting, automated QA probes, visual proof-still gating, 16-bit optical finishing, and beat-synced 48 kHz stereo audio). Users do NOT need to prompt lighting, shadows, cameras, materials, or post-FX. Explicit `drawn-2d` (Blender Grease Pencil) and `anime-json` (`runner.py`) routes remain available when requested.
 
 
 ---
 
 Included section: `skills/amea/SKILL.md`
 
-# AMEA — Anime Engineer Anything
+# AMEA — Animation Engineer Anything
 
-This workflow targets ChatGPT with actual computer-control, visual-inspection and workspace tools. Read ChatGPT execution (included section `skills/amea/references/chatgpt-execution.md`) and verify those capabilities rather than assuming a text session can operate installed software.
+Read canonical workflow selection (included section `skills/amea/references/workflow-selection.md`) first. **It is the routing authority within AMEA:**
+- **Default for ALL unspecified video/animation requests (`workflow_id: studio-3d`)**: Automatically use **AMEA Studio v3 (included section `skills/amea-studio/SKILL.md`)** — Cycles GPU (`OPTIX`/`CUDA` + OIDN), SDF/lathe/bevel/braided geometry, anti-plastic PBR materials, warm-vs-cool studio or cinematic lighting with soft grounded contact shadows, dynamic multi-shot 3D camera choreography with DOF and motion blur, monotone spline + damped-spring acting, automated numerical QA probes, visual proof-still gating, 16-bit optical finishing, and beat-synced 48 kHz stereo audio. **The user never needs to mention lighting, shadows, cameras, depth, bloom, or QA.**
+- **Explicit 2D / Grease Pencil requests (`workflow_id: drawn-2d`)**: Use drawn anime construction (included section `skills/amea/references/drawn-anime.md`) and Blender 2D execution (included section `skills/amea/references/blender-2d.md`).
+- **Explicit declarative cel-anime JSON requests (`workflow_id: anime-json`)**: Use `runner.py` + `schema/scene.schema.json`.
 
-Interpret the user's animation request and carry it through the requested stage of production. A source video, characters, dialogue, narration, and a particular subject are optional. Infer unspecified creative decisions from the brief and supplied context; record assumptions and proceed unless missing information materially prevents the requested result.
+Interpret the user's animation request and carry it through the requested stage of production. A source video, characters, dialogue, narration, and style adjectives are optional. Infer unspecified creative, lighting, camera, material, and audio decisions from the brief automatically; record assumptions and proceed without preference questionnaires.
 
-Activation is `Use AMEA:` followed by the request, after these instructions are loaded. The user need not restate continuity, preservation of unaffected content, synchronization, visual review, or export. Perform routine production choices and internal corrections without unnecessary approval pauses.
+Activation is `Use AMEA:` followed by the request, after these instructions are loaded.
 
-Read canonical workflow selection (included section `skills/amea/references/workflow-selection.md`) first. It is the routing authority within AMEA: new unspecified anime requests use constructed drawn 2D in Blender Grease Pencil with agent-authored editable contours. Explicit user requirements and an existing project's medium/software take precedence. Other method guides are conditional, not competing defaults.
-
-Read first-delivery acceptance (included section `skills/amea/references/first-delivery.md`) before production. Preserve the request, track its material requirements through actual evidence, prove the intended route with a representative test appropriate to the requested stage before scaling, and compare the integrated result against the original brief. Final-production requests need a test of the finished method; planning-only or rough-only requests stop at their requested stage. Aim for a satisfactory first delivery through internal iteration; do not make the user discover defects or promise guaranteed satisfaction.
-
-AMEA supports 2D animation only. Depth is authored through perspective, foreshortening, changing views and parallax. Mesh production and rendered-character animation are outside this package.
-
-AMEA supports 2D animation only. Depth uses drawn perspective, foreshortening and parallax.
+Read first-delivery acceptance (included section `skills/amea/references/first-delivery.md`) before production. Preserve the request, prove the hardest hero moment with proof stills + QA probes before full rendering, inspect the rendered frames with vision, repair visible defects, and verify the final encoded MP4.
 
 ## Route by intent
 
-- Original animation: read amea-create (included section `skills/amea-create/SKILL.md`). References may guide the design without making the task a reconstruction.
+- Original animation: read amea-create (included section `skills/amea-create/SKILL.md`) (defaults automatically to amea-studio (included section `skills/amea-studio/SKILL.md`)).
 - Faithful reconstruction of supplied animation: read amea-recreate (included section `skills/amea-recreate/SKILL.md`).
 - Changes to existing animation: read amea-edit (included section `skills/amea-edit/SKILL.md`).
-- Resolve medium, software and method through canonical workflow selection (included section `skills/amea/references/workflow-selection.md`) and record them. Reuse explicit or inherited choices; otherwise use the documented drawn-2D/Blender default. Read software selection (included section `skills/amea/references/software-selection.md`) for capability checks and genuine unresolved choices.
+- Resolve medium, software, and method through canonical workflow selection (included section `skills/amea/references/workflow-selection.md`) and record them. Reuse explicit or inherited choices; otherwise use the `studio-3d` default. Read software selection (included section `skills/amea/references/software-selection.md`) for capability checks.
 - Combine modes when different shots require different work. Video attachment alone does not determine intent. If an essential input is missing, continue independent planning and ask only for that input.
 
 Read 2D design and assets (included section `skills/amea/references/2d-assets.md`), drawn anime construction (included section `skills/amea/references/drawn-anime.md`), production (included section `skills/amea/references/production.md`) and review (included section `skills/amea/references/review.md`) for drawing work. Read Blender 2D execution (included section `skills/amea/references/blender-2d.md`) when Blender is selected, or Krita execution (included section `skills/amea/references/krita.md`) when Krita is selected. Read asset generation (included section `skills/amea/references/asset-generation.md`) when creating optional generated 2D references, source analysis (included section `skills/amea/references/source-analysis.md`) for source media, and audio (included section `skills/amea/references/audio.md`) for sound. The drawing helper format (included section `skills/amea/references/project-format.md`) applies only to its supported workflow.
@@ -75,13 +72,55 @@ Do not pass a visibly poor model because it has many polygons or weak motion bec
 
 ---
 
+Included section: `skills/amea-studio/SKILL.md`
+
+# AMEA Studio v3 Playbook (Default Code-Only Cinema & Action)
+
+> **DEFAULT MODE (`workflow_id: studio-3d`).** Apply every section below **automatically** on any new video request — even a minimal one-liner like *"use amea skills to make 1 video of 2 fighters fighting"*. Do **not** wait for the user to ask for ambient lighting, contact shadows, dynamic camera perspectives, depth of field, motion blur, materials, bloom, sound, or QA verification.
+
+## 0. Automatic Production Defaults (Zero Prompt Engineering Needed)
+When the user gives only a brief subject/action, automatically apply:
+1. **Render & Color**: Cycles GPU (`OPTIX`/`CUDA`/`METAL` auto-detected) + `OPENIMAGEDENOISE` (`RGB_ALBEDO_NORMAL`, `HIGH`), `motion_blur` (`shutter=0.45`, disabled or split per-shot across hard cuts), `DOF` (`f/2.4–f/3.8` focused on hero target), `Standard` + `Medium High Contrast` (or `AgX - Medium High Contrast` when highlights need extra roll-off).
+2. **Dynamic Camera Grammar**: Automatically break action into purposeful shots (wide establishing → tight ECU/low-angle tension → side-tracking / orbital action arc → dramatic impact push → clean hero settle/packshot) with smooth eased motion and subtle `Clip.drift()` breathing.
+3. **Lighting & Grounding**: Choose the fitting `engine.lighting.studio_rigs` preset (`studio_editorial` for clean/commercial/playful, `golden_cinema` for heroic outdoor/epic fights, `noir_product` for dramatic luxury/ads, `neon_cyber` for night/sci-fi duels) so every shot has directional Key light, cool Rim separation, restrained Fill, Bounce, and crisp grounded contact shadows.
+4. **Audio**: Always synthesize and mux real audible 48 kHz stereo audio (`engine/audio/` + `engine/finishing/encode.py`) unless the user explicitly asks for silence.
+
+## 1. Modeling Rules (Anti-Blocky Geometry)
+- **Never ship bare cubes or raw icospheres** for hero assets.
+- Use `engine.core.sdf_geo.sdf_mesh` with smooth CSG (`smin`, `smax`) + Catmull-Clark Subsurf for organic characters, visors, hands, shoes, and tactile vinyl forms.
+- Use `engine.core.lathe_obj`, `bevel_box`, `tube_obj`, and `twisted_rope_mesh` for ceramics, architecture, trim piping, lamps, cables, and woven cords.
+- Anchor seams/piping directly to curved SDF surfaces via `ray_hit_sdf` so trim never floats or clips.
+
+## 2. Anti-Plastic Lookdev & Lighting
+- **Color Separation**: Contrast warm hero colors against cool backgrounds (or vice versa). Never place cream on cream or gray on gray.
+- **Material Response**: Always include micro-roughness variation and multi-scale bump (broad undulation + fine grain). Add `Ambient Occlusion` darkening into crevices, velvet sheen on matte vinyl/fabric, clearcoat only on glass/lacquer/metal, and warm subsurface scattering on skin/clay/leaves.
+- **View Transform**: Use `AgX` with `AgX - Medium High Contrast` for Cycles PBR (watch orange/red desaturation — if hero brand color washes out, switch to `Standard` + `Medium High Contrast`). Avoid heavy global mist haze washing out hero silhouettes.
+- **Lighting Hierarchy**: Key (large soft warm Area) → Cool Rim (separates silhouette sharply) → Restrained Fill → Subtle Bounce → Optional background wall wash. Restrict emissive accent lights via `apply_light_linking`.
+
+## 3. Acting & Constant-Length Motion
+- Build animation curves with `Clip.c()` (monotone cubic Hermite — never overshoots) rather than raw stepped keyframes for cinema shots.
+- Layer **2nd-order damped springs (`Clip.spring`)** with staggered frame delays (`Clip.delay`) on head, elbows, wrists, hair, capes, and antennae for alive overlap and follow-through.
+- Add `Clip.drift()` across holds so characters breathe subtly and never freeze dead.
+- Keep limb segment lengths strictly constant (`audit_limb_lengths` drift <= 1.5%). Never solve amplitude by stretching bones.
+
+## 4. Six Verification Gates
+1. **Tool & GPU check**: Confirm OptiX/CUDA + OIDN + FFmpeg + disk space.
+2. **Numerical QA probes (`engine/qa/scene_audit.py`)**: Limb constancy, floor contact Z, camera frustum framing bounds.
+3. **Proof stills (`--proof`)**: Render 6 hero beats spanning every shot + `audit_image_stats` (contrast, saturation, clipping). Inspect images visually and iterate until crisp!
+4. **Consecutive motion check**: Inspect adjacent frames across the fastest action beat (no flips, pops, or broken wrists). On multi-shot films with centered `motion_blur`, render each shot separately or disable motion blur on hard-cut boundary frames so cameras never smear across cuts.
+5. **Full render + optical finishing**: 16-bit PNGs -> `photo_grade.py` (selective bloom, subtle halation, vignette, fine grain).
+6. **Master encode & playback verify**: `encode_mp4_from_frames` with `bt709` H.264 + 48 kHz stereo AAC, then verify stream metadata & audible audio bitrate with `ffprobe`.
+
+
+---
+
 Included section: `skills/amea-create/SKILL.md`
 
 # AMEA Original Animation
 
-Select the method using canonical workflow selection (included section `skills/amea/references/workflow-selection.md`). A new unspecified anime brief uses authored drawn 2D in Blender Grease Pencil; generation and cutout methods require an explicit selection. Do not restart software selection or choose an alternate backend independently.
+Select the method using canonical workflow selection (included section `skills/amea/references/workflow-selection.md`). **Any new unspecified brief automatically uses `studio-3d` (AMEA Studio v3 (included section `skills/amea-studio/SKILL.md`))**: Cycles GPU, SDF/lathe/bevel/braided geometry, anti-plastic PBR, warm-vs-cool studio/cinematic lighting and soft shadows, dynamic multi-shot 3D cameras with DOF and motion blur, spline+spring acting, QA probes, proof-still review, 16-bit optical finishing, and beat-synced stereo audio. Even a minimal request like *"use amea skills to make 1 video of 2 fighters fighting"* receives full studio-grade cinematography, lighting, contact shadows, materials, motion, finishing, and sound automatically — unless the user explicitly asks for `drawn-2d`, `anime-json`, or another style.
 
-For 2D use the production workflow (included section `skills/amea/references/production.md`) and drawn anime construction (included section `skills/amea/references/drawn-anime.md`). Use Blender 2D execution (included section `skills/amea/references/blender-2d.md`) for Blender, or the Krita guide (included section `skills/amea/references/krita.md`) and drawing helper format (included section `skills/amea/references/project-format.md`) for selected Krita work. Read asset generation (included section `skills/amea/references/asset-generation.md`) only for an applicable selected generation method, review (included section `skills/amea/references/review.md`), and audio (included section `skills/amea/references/audio.md`) for sound timing. Inherit resolved medium/software/method choices from the shared contract.
+Only switch to production workflow (included section `skills/amea/references/production.md`), drawn anime construction (included section `skills/amea/references/drawn-anime.md`), and Blender 2D execution (included section `skills/amea/references/blender-2d.md`) / Krita guide (included section `skills/amea/references/krita.md`) when the user explicitly requests drawn 2D or inherits an existing 2D project. Read asset generation (included section `skills/amea/references/asset-generation.md`) only for an explicitly selected generation method, review (included section `skills/amea/references/review.md`), and audio (included section `skills/amea/references/audio.md`) for sound timing.
 
 Develop the user's brief into animation. Accept text, sketches, designs, images, audio, or partial work as optional starting material. A source video is not a prerequisite. Retain the user's designs and creative constraints; distinguish supplied facts from newly chosen creative decisions.
 
@@ -996,37 +1035,39 @@ Included section: `skills/amea/references/workflow-selection.md`
 
 # Canonical workflow selection
 
-This is the routing authority within AMEA. AMEA supports only 2D animation. Requests for mesh production are outside this package; do not silently convert their scope. Apply the user's explicit requirements and preserve existing work first. Then use this policy to select one production route. Other references explain parts of that route; they are not competing defaults.
+This is the routing authority within AMEA. Apply the user's explicit requirements and preserve existing work first. Otherwise, activate the **AMEA Studio v3 (`studio-3d`) default automatically** — the user never needs to prompt lighting, shadows, materials, camera perspectives, depth of field, motion blur, bloom, audio, or QA checks.
 
-## Default: constructed, authored 2D drawings
+## Default: AMEA Studio v3 (`studio-3d`, Cycles GPU Procedural Cinema)
 
-For a new request to make anime without a specified medium, select **drawn 2D**. If no software is specified or inherited from the project, select **Blender Grease Pencil**. State these working choices briefly and proceed; do not require a preference questionnaire to activate the default.
+For **any new video or animation request that does not explicitly specify another style or medium** (for example: *"use amea skills to make 1 video of 2 fighters fighting"*, *"make a product commercial"*, *"make a short film about a robot"*), select **`workflow_id: studio-3d`** automatically:
 
-The default authoring method is agent-authored editable contours, using construction guides and changing whole poses, transferred through the native API. Programmatic path entry is allowed unless the user excludes it. It is not physical stylus drawing, raster tracing, a generated image sequence or a rendered 3D character. An API helper transfers the art; the agent remains responsible for construction, posing, expression and visual repair.
+- **Engine**: Headless Blender 5.2+ **Cycles GPU** (`OPTIX`/`CUDA`/`METAL` auto-detected) + `OPENIMAGEDENOISE` (`RGB_ALBEDO_NORMAL`, `HIGH`), `motion_blur` (`shutter=0.45–0.50`, disabled on hard-cut boundaries or rendered per shot), and real camera `DOF`.
+- **Geometry**: SDF-sculpted welded QuadSphere meshes (`smin`/`smax` + Catmull-Clark Subsurf), `lathe_obj`, `bevel_box`, `tube_obj`, and `twisted_rope_mesh` braided cords — **never bare cubes or raw icospheres** for hero assets.
+- **Lookdev & Lighting (automatic)**: Anti-plastic PBR (`engine/materials/pbr_library.py`: multi-scale bump, roughness breakup, AO crevice tint, velvet sheen, warm SSS, clearcoat on glass/metal only) + warm-vs-cool multi-light Area rigs (`engine/lighting/studio_rigs.py`: Key, Cool Rim, Fill, Bounce, WallWash) + soft grounded contact shadows. Choose `studio_editorial`, `noir_product`, `golden_cinema`, or `neon_cyber` from the brief's mood.
+- **Cinematography (automatic)**: Multi-shot dynamic camera grammar (establishing wide → tight ECU / OTS → side-tracking or orbital action arc → dramatic low-angle impact → clean hero packshot/settle) with smooth focal shifts and subtle handheld drift.
+- **Animation (automatic)**: Monotone cubic Hermite `Clip` curves (no overshoot), sub-stepped 2nd-order `spring()` follow-through on head/arms/hair/props, alive `drift()` holds, and strictly constant limb lengths.
+- **QA, Finishing & Audio (automatic)**: Numerical probes (`engine/qa/scene_audit.py`: limb constancy, floor contact, framing, contrast/saturation/clipping) → visual proof-still gate before full render → 16-bit selective optical finishing (`engine/finishing/photo_grade.py`: bloom, halation, vignette, grain) → beat-synced 48 kHz stereo audio (`engine/audio/`) → FFmpeg `bt709` H.264/AAC broadcast encode (`engine/finishing/encode.py`).
 
-Use drawn anime construction (included section `skills/amea/references/drawn-anime.md`) as the 2D performance authority and Blender 2D execution (included section `skills/amea/references/blender-2d.md`) for that default implementation. The production order is: brief and design authority → relevant-view keys → reviewed keys → breakdowns and inbetweens → consecutive native finished-method test → targeted repair and retest → remaining production → final output/native review and delivery. Use this same construction and review discipline for new drawn movement in creation, reconstruction and editing.
+Read AMEA Studio v3 playbook (included section `skills/amea-studio/SKILL.md`) as the default execution authority.
 
 ## Selection boundaries
 
 | Request or project context | Selected route |
 | --- | --- |
-| New anime request, no medium/editor | Drawn 2D, Blender Grease Pencil, authored contours. |
-| “2D anime that looks 3D,” depth, changing camera perspective | Drawn 2D with constructed views, foreshortening and parallax. Camera wording alone does not select rendered 3D. |
-| Explicit other 2D editor | Same drawn construction/performance workflow through that editor's supported native tools. Read its execution guide only when selected. |
-| Edit or continue existing native work | Preserve its medium, software, accepted assets and unaffected performance unless conversion is requested. Apply current construction/review to new drawn movement. |
-| Supplied raster artwork or source video | Inspect its role and preserve permitted useful material. An attachment does not select generated-frame production, tracing, a cutout rig or a different medium. |
-| Explicit generation, cutout/rigged 2D, tracing, or direct canvas-only method | Follow that specific method within available capabilities and authorization; state its actual production method. It is an explicit alternative, never an automatic fallback. |
+| Any new video/animation request with no explicit style/medium | **`studio-3d` (AMEA Studio v3 default)** — Cycles GPU, SDF/PBR, automatic lighting/shadows/cameras/DOF/finishing/audio. |
+| Explicit *"2D"*, *"drawn 2D"*, *"Grease Pencil"*, *"hand-drawn anime"* | **`drawn-2d`** — constructed authored contours in Blender Grease Pencil (drawn anime construction (included section `skills/amea/references/drawn-anime.md`), Blender 2D execution (included section `skills/amea/references/blender-2d.md`)). |
+| Explicit *"cel-shaded 3D anime"*, *"declarative JSON"*, or fast EEVEE prototype | **`anime-json`** — `runner.py` + `schema/scene.schema.json` with `engine/shaders/`, `engine/world_builder/`, `engine/vfx/`, and audible FFmpeg mux. |
+| Explicit other 2D editor (e.g., Krita) | Same drawn construction/performance workflow through that editor's native tools. |
+| Edit or continue existing native work | Preserve its medium, software, accepted assets, and unaffected performance unless conversion is requested. |
+| Supplied raster artwork or source video | Inspect its role and preserve permitted useful material; attachment alone does not force tracing or change the default. |
+| Explicit generation/AI video/tracing/cutout method | Follow that specific method only when explicitly requested and permitted; never an automatic fallback. |
 
-Image generation, video generation and tracing are **not prerequisites or fallback engines for the default 2D route**. Supplied reference images may guide design. Create missing construction references with the authored drawing workflow by default. Invoke another generation method only when the user selects it or explicitly authorizes it as an alternative. A missing generator, account, model or paid service must not block an otherwise available authored 2D route.
-
-Likewise, do not switch from authored contours to slow simulated freehand input, force a Krita-only evidence format onto Grease Pencil, or render a 3D character just because another reference describes those tools. Respect an explicit drawing restriction; if the host cannot perform it, name that capability gap instead of mislabelling a different method.
+Zero external generative models or downloaded textures are required for `studio-3d`, `anime-json`, or `drawn-2d`.
 
 ## One contract for the active production
 
-Record `workflow_id: drawn-2d`, medium, software, authoring method, reference authority and output clock in the project brief for the default route. For another selected route record its actual method. Record whether a choice came from the user, the existing project or the documented default. Workers and later sessions inherit that contract; they do not independently choose a backend. A method change is deliberate, scoped and subject to the user's constraints.
+Record `workflow_id` (`studio-3d`, `anime-json`, or `drawn-2d`), engine, lighting/style preset, output resolution/fps, and audio decision in the project brief. Workers and later sessions inherit that contract.
 
-Within the package, resolve 2D routing questions with this file, construction/performance questions with `drawn-anime.md`, and Blender transport questions with `blender-2d.md`. General production, runtime, asset and review references supplement those choices. Their conditional instructions apply only after the relevant method has been selected. The Krita helper format instructions do not override this default.
+`CHATGPT-AMEA.md` is generated from the current skill sources by `tools/build_package.py`; rebuild it after editing skill docs.
 
-`CHATGPT-AMEA.md` is generated from the current skill sources by `tools/build_package.py`; it is the same workflow in consolidated form, not a second version to choose. Distribute and load files from one current bundle. Do not combine a stale copied prompt with current skills or hand-edit the generated file as a separate policy. Rebuild it and the archive after source instruction changes.
-
-The default provides a repeatable production method, not a guarantee of artistic taste or skill. A successful native compile, many drawings or a passed mechanical check cannot replace the actual visual and motion gates. Preserve unresolved defects and report the real deliverable stage if the intended result cannot be completed.
+Visual inspection of proof stills, consecutive action frames, and encoded output metadata remains mandatory. Passing numerical checks alone does not certify artistic quality; report real limitations honestly.

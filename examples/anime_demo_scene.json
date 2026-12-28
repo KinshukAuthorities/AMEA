@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "title": "AMEA Engine Demo",
+    "fps": 24,
+    "frame_start": 1,
+    "frame_end": 48,
+    "width": 640,
+    "height": 360,
+    "step_twos": 2
+  },
+  "environment": {
+    "seed": 7,
+    "theme": "shrine_rooftop",
+    "bake_matte": false,
+    "sun_elevation_deg": 14.0,
+    "sun_azimuth_deg": -32.0,
+    "lineart_radius": 0.008,
+    "magic_circle_svg": [
+      "M -80 0 L 0 80 L 80 0 L 0 -80 Z",
+      "M -56 -56 L 56 -56 L 56 56 L -56 56 Z"
+    ]
+  },
+  "characters": [
+    {
+      "name": "Kai",
+      "location": [-1.25, 0.0, 0.0],
+      "rotation_z_deg": -72.0,
+      "weapon": "katana",
+      "palette": {
+        "coat": [0.13, 0.14, 0.24],
+        "accent": [0.88, 0.16, 0.24],
+        "hair": [0.10, 0.11, 0.22],
+        "hair_hi": [0.58, 0.64, 0.98],
+        "rim": [1.0, 0.52, 0.42]
+      },
+      "actions": [
+        {"frame": 1, "pose": "combat_guard", "expr": "fierce"},
+        {"frame": 14, "pose": "run_contact", "expr": "shout", "location": [-0.65, 0.0, 0.0]},
+        {"frame": 24, "pose": "strike_slash", "expr": "shout", "location": [-0.25, 0.0, 0.0]},
+        {"frame": 38, "pose": "victory_sheath", "expr": "neutral", "location": [-0.55, 0.0, 0.0]}
+      ]
+    },
+    {
+      "name": "Ren",
+      "location": [1.25, 0.0, 0.0],
+      "rotation_z_deg": 72.0,
+      "weapon": "spear",
+      "palette": {
+        "coat": [0.92, 0.95, 0.99],
+        "accent": [0.10, 0.56, 0.92],
+        "hair": [0.88, 0.92, 0.98],
+        "hair_hi": [1.0, 1.0, 1.0],
+        "rim": [0.55, 0.92, 1.0]
+      },
+      "actions": [
+        {"frame": 1, "pose": "idle_ready", "expr": "neutral"},
+        {"frame": 14, "pose": "run_passing", "expr": "fierce", "location": [0.75, 0.0, 0.0]},
+        {"frame": 24, "pose": "parry_high", "expr": "surprised", "location": [0.40, 0.0, 0.0]},
+        {"frame": 38, "pose": "lunge_thrust", "expr": "A", "location": [0.70, 0.0, 0.0]}
+      ]
+    }
+  ],
+  "camera": {
+    "preset": "orbital_fight",
+    "target": [0.0, 0.0, 1.15],
+    "distance": 5.4,
+    "height": 1.65,
+    "lens_mm": 32.0,
+    "roll_deg": -3.0
+  },
+  "vfx": [
+    {"type": "aura", "frame": 1, "frame_end": 48, "location": [-0.95, 0.0, 1.05], "radius": 0.42},
+    {"type": "lightning", "frame": 18, "frame_end": 34, "location": [0.1, 0.0, 1.35], "radius": 0.38},
+    {"type": "impact_flash", "frame": 24},
+    {"type": "speed_lines", "frame": 20, "frame_end": 30},
+    {"type": "camera_shake", "frame": 25, "amplitude": 0.14},
+    {"type": "smear", "frame": 23, "character": "Kai", "vertex_group": "forearm.R"}
+  ],
+  "compositor": {
+    "view_transform": "AgX",
+    "bloom_strength": 0.24,
+    "chromatic_aberration": 0.006,
+    "mist_strength": 0.06,
+    "enable_defocus": false
+  },
+  "audio": [
+    {"type": "wind", "frame": 1, "duration": 2.0, "volume": 0.35},
+    {"type": "footstep", "frame": 14, "duration": 0.18, "volume": 0.65},
+    {"type": "whoosh", "frame": 21, "duration": 0.42, "volume": 0.75},
+    {"type": "clang", "frame": 24, "duration": 0.70, "volume": 0.90},
+    {"type": "impact", "frame": 24, "duration": 0.85, "volume": 0.95}
+  ],
+  "output": {
+    "dir": "_out_demo",
+    "encode_mp4": true,
+    "run_critic": true,
+    "samples": 8
+  }
+}

@@ -1,103 +1,104 @@
 # AMEA — Animation Engineer Anything
 
-**An open workflow for editable animation with ChatGPT and Blender.**
+**An open, MIT-licensed procedural cinema, anime & motion engine for Blender 5.2+ — zero external datasets or AI video models required.**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Quick start](#quick-start) · [Capabilities](#capabilities) · [Workflow](#workflow) · [Requirements](#requirements)
+[Quick start](#quick-start) · [MotionBrain v5](#motionbrain-v5-zero-dataset-mit-default) · [Workflows](#workflows) · [Requirements](#requirements) · [License](#license)
 
-Previously AI agents, video/image generation tools were unreliable cause it dont keep track of scenes,characters,environment when generating clips, also when need to edit some part of a clip, the video generation regenerates the whole clip entirely loosing previous context.
-AMEA solves it , it provides AI AGENTS guidance, tools and skills which help agent itself create animations in blender, which is easily editable, also AI dosent looses its context the scene progresses in continous flow.
+AMEA combines a **100% MIT zero-dataset biomechanical motion engine (`engine/motion_brain/`)**, a **declarative anime JSON pipeline (`runner.py`)**, a **procedural `.vrm` character builder (`engine/char_forge/`)**, **Cycles GPU Studio v3 lookdev/QA/finishing (`skills/amea-studio/`)**, and the **native Grease Pencil drawn-2D skill workflow (`skills/amea*`)**.
 
-
-## Showcases
-
-### Stickman Animation  ( just 1 prompt ) 
-
-https://github.com/user-attachments/assets/d0e38c69-f001-4be6-9d3b-f005d98415f4
+---
 
 ## Quick start
-
-### 1. Get AMEA
-
-Clone the repository, or choose **Code → Download ZIP** on GitHub:
 
 ```bash
 git clone https://github.com/KinshukAuthorities/AMEA.git
 cd AMEA
+pip install -r requirements.txt
+pip install numpy
 ```
 
-### 2. Load the instructions
+### Run the unit tests
 
-Give your ChatGPT session access to the repository and ask it to read all the skills.
-
-### 3. Make your request
-
-```text
-Use AMEA: [your request]
+```bash
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-For example:
+### MotionBrain v5 (Zero-Dataset MIT Default)
 
-```text
-Use AMEA to Create a 30 seconds epic stickman fighting with sound effects, intense combat, fast paced movements and aura
+`MotionBrain()` defaults to **`license_mode="zero_dataset"`** — works immediately on a fresh clone with **zero downloaded `.bvh` files, zero model weights, and zero non-commercial dependencies**:
+
+```bash
+# Pure MIT biomechanical physics + context-aware target/wall/obstacle IK
+python -m engine.motion_brain.cli --prompt "sprint then jumping kick, combat roll and punch"
+
+# Bring Your Own Mocap (user-supplied BVH folder, commercial-safe MIT fallback)
+python -m engine.motion_brain.cli --mode byo_mocap --mocap-dir path/to/your_bvh --prompt "sprint then vault"
 ```
 
-AMEA develops the prompt into design references, timed action and camera choices, reviewed key poses, breakdowns and finished native animation. You do not need to prescribe the production steps. The [drawn-anime guide](skills/amea/references/drawn-anime.md) addresses construction, support, occlusion and secondary motion; the [Blender 2D guide](skills/amea/references/blender-2d.md) explains the native workflow and optional bulk contour helper. These remain creative production workflows, not a one-command guarantee of a particular artistic standard.
+In Python (or inside headless Blender):
 
-[Canonical workflow selection](skills/amea/references/workflow-selection.md) is the routing authority. The current drawn workflow is the default across creation, reconstruction and new 2D motion edits. Generated-frame, tracing and cutout production are explicit alternatives, not automatic fallbacks. The consolidated instructions are generated from these same sources; use files from one current bundle rather than mixing old copied prompts with current skills.
+```python
+from engine.motion_brain import MotionBrain, compile_scene_prompt
 
-## Capabilities
-
-The default 2D workflow combines:
-
-- **Character construction across views:** consistent facial features, profiles, elevated views, anatomy and costume coverage.
-- **Whole-body performance:** anticipation, weight transfer, travelling action, contact and recovery, with purposeful camera framing.
-- **Editable drawings:** authored contours transferred into native Grease Pencil layers and timed exposures.
-- **Visual review and repair:** inspect actual drawings and consecutive motion, correct visible defects, and retest the affected interval.
-
-AMEA provides production guidance, tools and skills. Drawing quality and animation quality must be demonstrated in the resulting artwork and depends on which agent you use.
-
-| Task | What AMEA does |
-| --- | --- |
-| [Create](skills/amea-create/SKILL.md) | Develop an original animation from your request. |
-| [Recreate](skills/amea-recreate/SKILL.md) | Rebuild supplied footage preserving all details or as requested. |
-| [Edit](skills/amea-edit/SKILL.md) | Apply requested changes, insert material, or edit timing, style, framing, text, effects, and sound. |
-
-
-
-## Workflow
-
-```mermaid
-flowchart TD
-    request[Your request and optional source material] --> intent[Requirements, medium and software]
-    intent --> assets[Design and assets]
-    intent --> plan[Storyboard and animation planning]
-    intent --> setup[Setup and sound planning]
-    assets --> test[Test the chosen production method]
-    plan --> test
-    setup --> test
-    test --> production[Create, recreate, edit or convert]
-    production --> review[Inspect playback, sound and editable project]
-    review -->|Needs correction| production
-    review -->|Ready| delivery[Deliver the requested output and editable project]
+brain = MotionBrain(fps=24.0)  # license_mode="zero_dataset" (100% MIT)
+beats = compile_scene_prompt("sprint then jumping kick, parkour slide and punch")
+seq = brain.compose(beats)
+print(seq.critic["grade"], seq.critic["reasons"])
 ```
 
-Independent work can run in parallel when the host supports it. The agent reviews actual playback and frames, corrects visible issues, and retests before delivery. The work stays within your request, including when you ask only for planning or a rough version.
+- Pass `"target_pos": (x, y, z)` on `punch` / `kick` / `slash` beats to strike exact world coordinates via kinetic-chain IK.
+- Pass `"wall": BoxSDF(...)` on `wall_slide` beats (`mode="back_brace"` or `"facing_wall"`).
+- Run the 12-scene zero-dataset Blender verification sheet:
+
+```bash
+blender -b --factory-startup --python tests/verify_zero_dataset.py
+```
+
+---
+
+## Workflows
+
+| Workflow | Entry Point | Description |
+| --- | --- | --- |
+| **MotionBrain v5** | `engine/motion_brain/` · `cli.py` | Zero-dataset MIT biomechanical gaits, jumps, 360° rolls, slides, wall-slides, exact-target strikes, aerial/upper-body layering, critically-damped inertialization, anti-flip foot-lock IK, obstacle-aware camera & realism critic. |
+| **Camera & World Primitives** | `engine/camera/anime_director.py` · `world_builder/` · `animation/parkour.py` | General free-form camera cutter (`build_custom_camera_cuts`: any position/target/lens/roll per beat with hard-cut protection) plus optional angle shortcuts, `chase_cam.py`, procedural worlds/skies (`sky_dome.py`, `env_architect.py`, `open_world.py`, `skyscraper_window_mat`), dynamic ropes, grounded strides/pendulum helpers & `char_forge/reuse.py`. |
+| **Basic Motions (Optional)** | `assets/basic_motions/` · `engine/animation/basic_motions.py` | Optional starter pack of 14 free-to-use CMU BVH clips tracked in Git (`idle`, `walk`, `run`, `jump`, turns, duck, ledge jump). Use `list_basic_motions()` / `load_basic_motion(name)` when a clip fits; otherwise animate manually with `Clip` + `keypose_rig`. Attribution in `assets/basic_motions/README.md`. |
+| **Key-Pose Rig (Default)** | `engine/animation/keypose_rig.py` · `engine/vfx/keypose_fx.py` | **Default character animation stack:** gimbal-free world-space torso/IK solver, exact rest-rig & held-weapon measurement, yaw-aware knee/elbow poles, `0.1 mm`-accurate weapon-clash locking, ShapeKey baking, feathered translucent trails, shockwave/spark bursts & automated pose QA. |
+| **AMEA Studio v3** | `engine/core/studio_defaults.py` · [skills/amea-studio/SKILL.md](skills/amea-studio/SKILL.md) | Cycles GPU (`OPTIX`/`CUDA` + OIDN + `AgX - Medium High Contrast`, `exposure=-0.32`, `shutter=0.38`), PBR materials, `shinkai_twilight`/studio lighting, `Clip` splines + springs, optical `photo_grade.py` & FFmpeg encode. |
+| **Anime JSON Pipeline** | `runner.py` · `schema/scene.schema.json` | Single-command headless Blender build (**Cycles GPU `OPTIX`/`OIDN` + `studio_pbr` + `photo_grade.py` by default**; `EEVEE`/`cel` opt-in) + 4×4 contact sheet (restores `CYCLES`) + H.264/AAC encode. |
+| **SakugaScript & Studio** | `engine/motion_lang/sakuga_script.py` · `tools/sakuga_cli.py` · `tools/motion_studio.py` | Compact `.skg` choreography/blocking language with inline `key` joint overrides, spike auto-repair, arena containment & multi-actor separation, headless agent diagnostics CLI, and offline interactive 3D browser studio. |
+| **Physics Constraint Solver** | `engine/physics_opt/whole_body_opt.py` | Zero-preset PyTorch rigid-bone optimizer (`0.000%` stretch, 9-sample `BoxSDF` clearance, 3D sagittal knee hinge, zero-slip contacts, exact reach goals, ballistic free-fall). |
+| **Character Forge** | `engine/char_forge/` | Parametric DNA-driven anime character builder & `.vrm` 1.0 exporter — defaults to fitted `shinobi_tracksuit` (`cloth_physics=False`) for clean readable limb motion, calibrated IK rig & hand presets. |
+| **Drawn-2D Grease Pencil** | [skills/amea/SKILL.md](skills/amea/SKILL.md) · `tools/blender_2d.py` | Native authored 2D animation workflow, planning references, review & repair guidance. |
+
+---
 
 ## Requirements
 
-- A ChatGPT session and Blender.
+- **Blender 5.2+** (for rendering, `.vrm`/rig baking, `runner.py`, and Studio v3 scenes)
+- **Python 3.10+** with [`requirements.txt`](requirements.txt) (`Pillow>=10`) plus `numpy` for standalone `MotionBrain` / `motion_lang` CLI & unit tests
+- **FFmpeg / FFprobe** (optional, for MP4 encoding & audio muxing)
 
-[`requirements.txt`](requirements.txt) is the single dependency file. Its installable baseline supports the image helpers; comments identify optional model dependencies and official setup links. The agent installs only what the chosen workflow needs. Editors, model weights, libraries, and user projects are not bundled.
+Editor binaries, motion-capture datasets, and optional model weights are **not bundled**.
 
+---
 
-For an explicitly selected generation method, an unavailable required model or blocked service prompts a choice of alternatives before that method changes. This does not block default authored 2D, which needs no generator account or model download. See [asset generation](skills/amea/references/asset-generation.md) and [setup](skills/amea/references/runtime.md).
+## Limitations & Transparency
 
-AMEA is a skill and helper package. The connected tools and production work determine the achievable result; instructions alone do not provide those capabilities.
+- **What code-only AMEA excels at:** stylized 3D/2D cinema, product/launch films, environments, dynamic cameras, Cycles GPU PBR lookdev, optical finishing (`photo_grade.py`), VFX, and automated QA/render pipelines.
+- **Honest limit on arbitrary human martial-arts motion:** Zero-dataset procedural math (`MotionBrain(license_mode="zero_dataset")`, `SakugaScript` verb grammar, and `whole_body_opt.py`) **cannot** match feature-film hand-drawn sakuga or full human performance capture across arbitrary open-ended moves.
+- **Recommended external backends (not bundled):**
+  - Arbitrary text+keyframe humanoid motion (commercial-safe): **NVIDIA `Kimodo`** (`nv-tlabs/kimodo`, Apache 2.0 code + NVIDIA Open Model License weights; requires WSL2/Docker + gated Llama-3 HuggingFace token).
+  - Full forward rigid-body torque & contact simulation: **MuJoCo / MJX / Brax** (Apache 2.0, `pip install mujoco`).
+  - User-supplied `.bvh` / Cascadeur / phone video-to-mocap clips plug directly into `MotionBrain(license_mode="byo_mocap")`.
+- Optional `license_mode="research"` uses locally cached non-commercial research datasets and is never the default or bundled in this MIT repository.
+
+---
 
 ## License
 
-[MIT](LICENSE). External tools, models, and supplied assets retain their own licenses and terms.
+**[MIT](LICENSE)** — applies strictly to AMEA's authored code and documentation.
 
-AMEA’s MIT License applies to its authored code and documentation. Third-party tools, services, models, and media remain subject to their own licenses, terms, and rights; AMEA grants no third-party license, key, or activation entitlement. Users are responsible for ensuring that their use of tools and their creation, recreation, uploading, and distribution of content are authorized or otherwise permitted by applicable law. Recreating, modifying, or converting copyrighted material does not itself grant permission to use or distribute it. This notice does not amend the MIT License or any third-party license.
+See **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** for full licensing boundaries regarding optional external BVH datasets (such as CMU or 100STYLE CC BY 4.0) and optional non-commercial research opt-ins (LAFAN1, Bandai Namco Motiondataset-1, MoMask/HumanML3D — **not bundled, not downloaded, and disabled by default**).

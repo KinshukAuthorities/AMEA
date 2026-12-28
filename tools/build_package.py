@@ -8,30 +8,16 @@ from pathlib import Path
 
 def build(root=None):
     root = Path(root).resolve() if root else Path(__file__).resolve().parents[1]
-    skills = [root / "skills" / name for name in ("amea", "amea-create", "amea-recreate", "amea-edit")]
+    skills = [root / "skills" / name for name in ("amea", "amea-studio", "amea-create", "amea-recreate", "amea-edit")]
     documents = [folder / "SKILL.md" for folder in skills]
     documents += sorted((skills[0] / "references").glob("*.md"))
-    sections = ["# AMEA — ChatGPT Animation Production Instructions\n\n"
-                "For ChatGPT sessions with verified computer-control, visual-inspection and workspace tools. "
-                "Load these instructions, then activate with `Use AMEA:` followed by the user's request. "
-                "Choose original creation, reconstruction, editing, or a combination from intent. "
-                "No source video is required for original animation. The included sections supply all "
-                "skill instructions and references. Local helper scripts remain in the AMEA bundle. "
-                "Overlap independent asset work, story/action/camera planning, setup, sound planning and review "
-                "with actual available permitted workers. Coordinate shared revisions, dependencies, native-file "
-                "ownership and desktop input. Infer performance intent from the brief and verify it in moving roughs. "
-                "Track material request requirements, prove the actual method at the requested stage before scaling, "
-                "and compare the delivered result against the original request after internal corrections. "
-                "Read the canonical workflow-selection section first: new unspecified anime requests use authored "
-                "drawn 2D in Blender Grease Pencil. Explicit user choices and existing project medium/software take precedence. "
-                "Construction, changing poses and consecutive native review are the default; generation, tracing, cutout "
-                "methods are explicit alternatives. Default authored 2D requires no generation service. "
-                "If an explicitly selected generation method's required model or online route is unavailable, "
-                "explain the blocker, ask which available alternative the user wants, and wait before switching "
-                "methods, installing an inference stack or downloading a local model. Reuse an existing choice. "
-                "Computer-vision review of actual playback and rendered "
-                "frames is the primary quality check; code measurements only support it. Instructions do not grant editor control, media access, "
-                "image generation, speech tools, credentials or paid-service access. No dependencies or weights are bundled.\n"]
+    sections = ["# AMEA — Animation Engineer Anything (Master Instructions)\n\n"
+                "Default workflow (`workflow_id: studio-3d`): **AMEA Studio v3** in headless Blender 5.2+ Cycles GPU "
+                "(SDF/lathe/bevel/braided geometry, anti-plastic PBR, warm-vs-cool studio/cinematic lighting and soft shadows, "
+                "multi-shot dynamic 3D camera choreography with DOF and motion blur, monotone spline + spring acting, "
+                "automated QA probes, visual proof-still gating, 16-bit optical finishing, and beat-synced 48 kHz stereo audio). "
+                "Users do NOT need to prompt lighting, shadows, cameras, materials, or post-FX. "
+                "Explicit `drawn-2d` (Blender Grease Pencil) and `anime-json` (`runner.py`) routes remain available when requested.\n"]
     for document in documents:
         text = document.read_text(encoding="utf-8")
         if document.name == "SKILL.md":
