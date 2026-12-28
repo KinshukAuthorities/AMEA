@@ -49,8 +49,6 @@ flowchart LR
     B --> C{"Route"}
     C -->|default| D["studio-3d<br/>Cycles cinema"]
     D --> G["⚙️ Blender +<br/>AMEA engine"]
-    E --> G
-    F --> G
     G --> H["🔍 Proof stills<br/>and QA probes"]
     H -->|fix| B
     H -->|pass| I["🎞️ Render, grade,<br/>encode"]
