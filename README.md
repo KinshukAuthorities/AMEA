@@ -18,6 +18,7 @@
 ---
 
 ## Showcase
+updating soon
 
 <div align="center">
 
@@ -47,8 +48,6 @@ flowchart LR
     A(["📝 Your brief"]) --> B["🧠 Coding agent<br/>reads AMEA skills"]
     B --> C{"Route"}
     C -->|default| D["studio-3d<br/>Cycles cinema"]
-    C -->|on request| E["drawn-2d<br/>Grease Pencil"]
-    C -->|on request| F["anime-json<br/>declarative scene"]
     D --> G["⚙️ Blender +<br/>AMEA engine"]
     E --> G
     F --> G
