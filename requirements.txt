@@ -1,4 +1,4 @@
-# AMEA: single dependency file.
+# AMEA: single dependency file (outdated file, the ai will download the required dependencies itself by seeing latest repo.
 # Installable baseline for image preparation and verification helpers:
 Pillow>=10
 
@@ -8,7 +8,6 @@ Pillow>=10
 
 # EXTERNAL APPLICATIONS: use the user's chosen software.
 # Blender: https://www.blender.org/download/
-# Krita: https://krita.org/en/download/
 # FFmpeg and FFprobe: https://ffmpeg.org/download.html
 # Editor binaries and bpy are not supplied by pip requirements.
 # Install no editor, GPU driver, CUDA toolkit, server or unrelated backend by habit.
