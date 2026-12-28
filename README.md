@@ -29,15 +29,14 @@
 
 ## Why AMEA
 
-AI video generators return pixels. AMEA has your coding agent write a **scene**: geometry, rigs, keyframes, cameras and lights that you can open, inspect and change.
+AI video generators are too time bound, heavy vram requirement and a black box . we cant change a part of the generated video without regenerating it all again . AMEA skills guids your coding agent write the **scene**: geometry, rigs, keyframes, cameras and lights that you can open, inspect and change in blender and creates a proper full length animation as long as u want it to be
 
 | | |
 | :-- | :-- |
 | 🧩 **Editable output** | Productions live in native `.blend` files and readable Python or JSON, not a flattened clip. |
-| 🪶 **No model weights** | The default routes load no video or image model, so there is no model VRAM budget. |
-| 🎬 **Direction built in** | Skills cover lighting, materials, camera grammar, timing, effects, finishing and audio. |
-| 🔍 **Proof before render** | Agents check numbers and inspect still frames before committing to a full render. |
-| 🔁 **Repeatable** | Scenes are code, so they can be versioned, diffed and rebuilt. |
+| 🪶 **No model weights** | no video or image model, all by code, so there is no model VRAM budget. |
+| 🎬 **Direction built in** | Skills cover storyboard, production, lighting, materials, camera perspectives, realism, timing, effects, finishing and audio. |
+| 🔁 **Editable** | Scenes are code, so they can be versioned, diffed and rebuilt. |
 
 > Rendering still uses your hardware. Cycles picks a supported GPU when one is available and falls back to CPU, which is considerably slower.
 
@@ -76,28 +75,9 @@ You also need [Blender 5.2+](https://www.blender.org/download/). [FFmpeg](https:
 Open the repository in a coding agent that can read files and run commands, then send:
 
 ```text
-Read skills/amea/SKILL.md.
-Use AMEA: a 10-second rooftop chase at dusk. A ninja misses a jump,
-catches a rope and swings back up.
+Use AMEA skills to create a .... 
 ```
 
-Using a chat assistant instead? Attach [`CHATGPT-AMEA.md`](CHATGPT-AMEA.md), a single-file bundle of the skill instructions. Building and rendering still need access to Blender and this repository.
-
-### 3. Or drive the tools yourself
-
-```bash
-# Compile a built-in choreography and print motion diagnostics
-python tools/sakuga_cli.py compile rooftop_duel
-
-# Interactive browser-based choreography studio
-python tools/motion_studio.py
-
-# Compose motion from a text prompt, no datasets needed
-python -m engine.motion_brain.cli --prompt "sprint then jumping kick, combat roll and punch"
-
-# Build a full scene from a JSON description
-blender -b -P runner.py -- examples/anime_demo_scene.json
-```
 
 <details>
 <summary><b>Rebuild the showcase scene</b></summary>
@@ -158,6 +138,7 @@ sequenceDiagram
 | World and materials | [`engine/world_builder/`](engine/world_builder), [`engine/materials/`](engine/materials) | Procedural cities, skies, environments and PBR materials |
 | Look and effects | [`engine/shaders/`](engine/shaders), [`engine/vfx/`](engine/vfx) | Cel and NPR shading, line art, trails, bursts, smears |
 | Finishing and audio | [`engine/finishing/`](engine/finishing), [`engine/audio/`](engine/audio) | Optical grade, H.264 encode, synthesized effects and music |
+and much more... 
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -195,16 +176,10 @@ AMEA/
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-## Limitations
-
-- **Complex human motion is the hard part.** Procedural motion does not match hand-drawn feature sakuga or full performance capture across open-ended action.
-- **Quality depends on the agent.** A model that can look at rendered frames will catch far more defects than one that cannot.
-- **Automated checks are not art direction.** Passing QA probes does not certify that a shot looks good. Watch the output.
-- **Own motion data is optional.** You can supply `.bvh` files with `--mode byo_mocap --mocap-dir <folder>`; their licenses remain yours to follow.
 
 ## Contributing
 
-Issues and pull requests are welcome. For motion or rendering changes, include a proof sheet or short clip showing the result before and after, and run the tests.
+Issues and pull requests are welcome. For motion or rendering changes, include a proof sheet or short clip showing the result before and after, and run the tests or your own tests.
 
 ## License and credits
 
